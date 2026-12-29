@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f6fa">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src https://voucher-sync-e99.dependableechidna512.chatgpt.site; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Ваучер</title>
+<style>
+:root{
+  color-scheme:light;--ink:#151e33;--muted:#657089;--bg:#f4f6fa;--line:#e4e8f0;
+  --blue:#2d55e8;--hover:#2145c7;--red:#b92840;--r:24px;--gap:22px;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  font-size:16px;color:var(--ink);background:var(--bg);
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}
+body{min-height:100vh;line-height:1.4;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit;min-width:0}
+button{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:0;background:transparent;border:0;cursor:pointer;font-weight:550;transition:background .15s,color .15s,transform .12s;touch-action:manipulation}
+button:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid #8aa9ff;outline-offset:3px}
+[hidden]{display:none!important}
+.icon{width:20px;height:20px;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;fill:none;flex:none}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+main{width:min(962px,92%);margin:auto;padding:clamp(28px,6vh,70px) 0 30px}
+header,.flex{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{margin-bottom:28px}
+h1,h2,h3{font-weight:650;line-height:1.25;letter-spacing:-.035em}
+h1{display:flex;gap:13px;align-items:center;font-size:28px}
+h2{font-size:21px}
+.logo{display:grid;place-items:center;width:43px;height:43px;background:var(--blue);color:white;border-radius:14px;box-shadow:0 3px 6px #2148c516}
+.logo .icon{width:26px;height:26px;stroke-width:1.75}
+.secondary,.primary,.danger{font-size:15px;line-height:1.2;border-radius:13px;min-height:47px;padding:11px 16px;font-weight:600}
+.secondary{background:white;border:1px solid #dfe4ee;color:#424f67}
+.secondary:hover,.square:hover{background:#edf1f9;color:var(--ink)}
+.primary{background:var(--blue);color:white}
+.primary:hover{background:var(--hover)}
+.danger{background:var(--red);color:white}
+.danger:hover{background:#991b31}
+#shareButton{font-size:14px;min-height:40px;border-radius:12px;gap:8px;padding:10px 15px}
+#shareButton .icon{width:17px;height:17px}
+.grid{display:grid;grid-template-columns:minmax(0,1.23fr) minmax(0,1fr);gap:var(--gap)}
+.card,dialog{border:1px solid var(--line);border-radius:var(--r);background:white;box-shadow:0 5px 18px #263c6c04,0 1px 2px #263c6c03}
+.summary{isolation:isolate;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:42px;padding:31px 33px 35px;background:radial-gradient(ellipse 75% 125% at 99% 5%,#597ffa 0%,transparent 88%),linear-gradient(116deg,#142c99,#2049dc 65%,#3057dc);color:white;border:none;box-shadow:0 8px 24px #14319813}
+.wave{z-index:-1;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.summary h2{font-size:18px;letter-spacing:-.015em;font-weight:500}
+#limitButton{gap:8px;padding:8px 12px;border-radius:12px;font-size:14px;font-weight:500;background:#0f2c8b42;border:1px solid #ffffff40}
+
+#limitButton .icon{height:15px;width:15px}
+.number{font-variant-numeric:tabular-nums;white-space:nowrap}
+#balance{font-weight:650;letter-spacing:-.055em;font-size:clamp(48px,6.4vw,68px);line-height:1.2;margin:13px 0 0}
+#summaryTop{container-type:inline-size}
+#balance.medium{font-size:min(12cqw,63px)}
+#balance.long{font-size:min(9cqw,54px)}
+.over #balanceTitle{font-weight:650;color:#ffe0c0}
+.usage{font-size:15px;font-weight:500}
+.usage strong{font-weight:650}
+#percent{font-size:14px;font-weight:650}
+.bar{height:10px;border-radius:12px;overflow:hidden;background:#ffffff40;margin-top:13px}
+#fill{background:#83efd3;width:0;height:100%;border-radius:inherit;transition:width .35s}
+.over #fill{background:#ffbf8c}
+.entry{padding:27px 29px 29px;display:flex;flex-direction:column;justify-content:center}
+.entry h2{margin-bottom:20px}
+.fields{display:grid;gap:13px}
+.control{position:relative;display:flex;align-items:center}
+input{padding:12px 15px;width:100%;border:1px solid #dbe1ec;background:white;border-radius:12px;height:48px;font-size:16px;transition:box-shadow .16s,border-color .16s}
+input::placeholder{color:#8994a8;opacity:1}
+input:focus{border-color:#5477f8;outline:0;box-shadow:0 0 0 3px #315ef214}
+input[aria-invalid=true]{border-color:var(--red)}
+.control input{height:53px;font-size:21px;letter-spacing:-.02em;font-weight:550;padding-right:44px}
+.control span{position:absolute;right:16px;font-size:19px;color:var(--muted);pointer-events:none}
+#note,#editNote{font-size:15px}
+.entry .primary{margin-top:5px;height:50px}
+.error{font-size:14px;color:var(--red);line-height:1.35}
+.error:empty{display:none}
+.history{margin-top:var(--gap);padding:26px 30px 0}
+.historyHead{display:flex;align-items:center;gap:11px}
+#count{display:inline-grid;place-items:center;min-width:27px;height:25px;padding:0 8px;background:#edf1fb;border-radius:9px;font-size:14px;color:#546686;font-weight:600}
+#empty{padding:24px 0 42px;display:flex;align-items:center;flex-direction:column;text-align:center}
+#empty svg{width:105px;height:85px;margin-bottom:13px}
+#empty h3{font-size:18px;font-weight:600;letter-spacing:-.02em}
+#empty p{margin-top:6px;color:var(--muted);font-size:15px}
+ul{margin:18px 0 6px;padding:0;list-style:none}
+.row{display:flex;align-items:center;gap:14px;padding:16px 0;border-top:1px solid #edf0f5}
+.mark{display:grid;place-items:center;width:40px;height:40px;border-radius:14px;background:#eef3ff;color:var(--blue);flex-shrink:0}
+.rowText{flex:1;min-width:0}
+.rowName{font-size:16px;font-weight:550;overflow-wrap:anywhere}
+time{display:block;color:var(--muted);margin-top:3px;font-size:13px}
+.cost{font-weight:620;font-size:17px;letter-spacing:-.02em}
+.square{width:38px;height:38px;border-radius:11px;color:var(--muted);flex-shrink:0}
+.square .icon{width:18px;height:18px}
+footer{display:flex;justify-content:center;align-items:center;gap:7px;font-size:13px;color:var(--muted);padding:20px 0;text-align:center}
+footer .icon{width:15px;height:15px}
+.warn{font-size:14px;padding:13px 15px;background:#fff4df;color:#844312;border-radius:12px;margin-bottom:16px}
+dialog{width:min(420px,calc(100% - 28px));padding:25px;color:var(--ink);box-shadow:0 16px 60px #0e1d4d30}
+dialog::backdrop{background:#0e183d66;backdrop-filter:blur(3px)}
+dialog .flex{margin-bottom:18px}
+dialog .close{margin:-5px -6px -5px 0}
+dialog p{font-size:15px;color:var(--muted);overflow-wrap:anywhere}
+.actions{display:flex;gap:10px;margin-top:7px}
+.actions button{flex:1}
+#remove{color:var(--red)}
+#remove:hover{background:#fff1f3}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:4;padding:13px 20px;background:#172441;color:white;border-radius:14px;font-size:14px;width:max-content;max-width:90%;box-shadow:0 5px 24px #0002}
+@media(max-width:860px){
+  :root{--gap:16px;--r:21px}
+  .entry,.history{padding:23px}.history{padding-bottom:0}
+  .summary{padding:25px 24px 29px}
+}
+@media(max-width:730px){
+  main{width:min(520px,calc(100% - 32px));padding-top:24px}
+  h1{font-size:24px;gap:10px}.logo{width:37px;height:37px;border-radius:12px}.logo .icon{width:23px;height:23px}
+  header{margin-bottom:20px}
+  h2{font-size:19px}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .summary{padding:20px 22px 24px;gap:32px}
+  .summary h2{font-size:16px}
+  #balance{margin:10px 0 0;font-size:clamp(42px,13.2vw,58px)}
+  #limitButton{font-size:13px;padding:8px 10px}
+  .usage{font-size:14px}
+  .bar{height:9px;margin-top:10px}
+  .entry,.history{padding:20px}
+  .entry h2{margin-bottom:15px}
+  #note,#editNote{font-size:16px}
+  .fields{gap:11px}
+  .entry .primary{margin-top:2px;height:48px}
+  .control input{height:49px}
+  .history{padding-bottom:0}
+  #empty{padding:17px 0 28px}#empty svg{width:84px;height:68px}
+  #empty p{font-size:14px}
+  .row{gap:7px}.mark{display:none}ul{margin-top:14px}
+  .rowName,.cost{font-size:15px}.square{width:34px}
+  .row .square{margin-right:-6px}
+  time{font-size:12px}
+  footer{font-size:12px}
+}
+@media(max-width:470px){
+  #shareButton span{display:none}
+  #shareButton{padding:0;width:40px}
+  #shareButton .icon{width:19px;height:19px}
+}
+@media(max-width:370px){
+  main{width:calc(100% - 22px)}
+  .entry,.summary,.history,dialog{padding-left:15px;padding-right:15px}
+  #limitButton{font-size:12px;padding:7px}
+  .usage,#percent{font-size:12px}
+  .row{display:grid;grid-template-columns:1fr 34px;gap:5px 7px}
+  .row .square{grid-row:1/3;grid-column:2}
+  .cost{grid-row:2}
+  .actions button{padding-inline:9px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.gate{display:flex;flex-direction:column;align-items:center;gap:15px;text-align:center;padding:clamp(40px,8vw,80px) 24px}
+.gate .logo{background:#edf2ff;color:var(--blue);width:54px;height:54px;border-radius:18px;margin-bottom:6px}
+.gate p{max-width:440px;color:var(--muted)}
+.gate #retry{margin-top:10px}
+#limitButton{white-space:nowrap}
+button:disabled{opacity:.58;cursor:wait}
+.entry{padding:24px 27px 26px}
+.entry h2{margin-bottom:18px}
+.fields{grid-template-columns:minmax(0,1fr);gap:11px}
+.control,.entry{min-width:0}
+#author,#note,#editNote{font-size:16px}
+.summary{padding-top:34px;padding-bottom:38px}
+.historyHead{gap:26px;flex-wrap:wrap;border-bottom:1px solid var(--line);align-items:end}
+.historyHead button{font-size:18px;letter-spacing:-.025em;font-weight:600;padding:0 0 16px;color:var(--muted);position:relative}
+.historyHead button[aria-pressed=true]{color:var(--ink)}
+.historyHead button[aria-pressed=true]:after{content:"";height:3px;border-radius:4px;background:var(--blue);position:absolute;bottom:-1px;left:0;right:0}
+.historyHead #count,#logCount{display:inline-grid;place-items:center;min-width:25px;height:24px;padding:0 7px;background:#f0f2f6;color:var(--muted);border-radius:8px;font-size:14px;font-weight:600}
+#activeTab[aria-pressed=true] #count,#auditTab[aria-pressed=true] #logCount{background:#edf2ff;color:var(--blue)}
+#historyIntro{font-size:14px;color:var(--muted);margin:16px 0 0}
+#dialogError:not(:empty){margin-top:12px}
+#empty{padding:28px 0 34px}
+ul{margin:0 0 4px}
+.row:first-child{border-top:0}
+.nameLine{color:var(--muted);font-size:14px;overflow-wrap:anywhere;display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 6px;margin-top:4px}
+.nameLine time{display:inline;margin:0;font-size:14px}
+.nameLine .person{font-weight:550;color:#475670}
+.event{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:14px}
+.event .mark{border-radius:50%;width:36px;height:36px}
+.event.edit .mark{background:#fff2d9;color:#975e08}
+.event.delete .mark{background:#ffe9ed;color:#b62840}
+.event .nameLine{margin:4px 0 9px}
+.auditValue{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;line-height:1.5;overflow-wrap:anywhere;font-size:15px;margin:2px 0}
+.auditLabel{color:var(--muted);min-width:47px;font-size:14px}
+.auditValue b{font-variant-numeric:tabular-nums}
+.syncDot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#159677}
+.syncDot.off{background:#cf7c07}
+footer{font-size:14px}
+#warning{position:sticky;top:6px;z-index:3}
+#percent{white-space:normal;text-align:right;overflow-wrap:anywhere;min-width:0}
+#editHint{font-size:14px}
+#emptyText{max-width:92%}
+@media(max-width:730px){
+  .summary{padding:20px 22px 24px;gap:28px}
+  .entry{padding:19px 20px 20px}
+  .entry h2{margin-bottom:14px}
+  .historyHead{gap:19px}
+  .historyHead button{font-size:16px;padding:0 0 13px;gap:6px}
+  .historyHead #count,#logCount{font-size:13px;min-width:22px;height:22px;padding:0 5px}
+  .nameLine,.nameLine time{font-size:13px}
+  .row{align-items:flex-start}
+  .row .square{margin-top:-8px}
+  .event{gap:10px}
+  .event .mark{width:30px;height:30px;display:grid}
+  .event .mark svg{width:16px;height:16px}
+  .event .rowName{font-size:16px}
+  .auditValue{gap:5px;font-size:14px}
+  #empty{padding:21px 0 27px}
+  footer{font-size:13px}
+}
+@media(max-width:440px){
+  .history{padding-inline:16px}
+  .historyHead{gap:15px}
+  .historyHead button{font-size:15px;gap:5px}
+}
+@media(max-width:375px){
+  .history{padding-inline:13px}
+  .historyHead{gap:10px}
+  .historyHead button{font-size:14px;gap:3px}
+  .event .mark{display:none}
+  .event{display:block}
+  .summary{padding-inline:16px}
+  .usage,#percent{font-size:14px}
+}
+
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+<symbol id="wallet" viewBox="0 0 24 24"><path d="M19 8V6a2 2 0 0 0-2.4-2l-12 2.4A2.1 2.1 0 0 0 3 8.5V18a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-2m0-4v-2a2 2 0 0 0-2-2H3.2"/><rect x="15" y="12" width="7" height="4" rx="1.8"/></symbol>
+<symbol id="share" viewBox="0 0 24 24"><path d="m10 13 4-4m-5 0 3.5-3.5a5 5 0 0 1 7 7L16 16m-1-2-3.5 3.5a5 5 0 0 1-7-7L8 7"/></symbol>
+<symbol id="pencil" viewBox="0 0 24 24"><path d="m15.5 5.5 3 3M4 20l4.6-.9L20 7.7c1.9-1.9-1.8-5.6-3.7-3.7L4.9 15.4Z"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+<symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M6 6l12 12M7 18h11V7"/></symbol>
+</svg>
+<main>
+<header>
+<h1><span class="logo"><svg class="icon" aria-hidden="true"><use href="#wallet"/></svg></span>Ваучер</h1>
+<button class="secondary" id="shareButton" hidden aria-label="Скопировать ссылку" title="Скопировать ссылку"><svg class="icon" aria-hidden="true"><use href="#share"/></svg><span>Скопировать ссылку</span></button>
+</header>
+<noscript>Для учёта трат откройте эту страницу в браузере с включённым JavaScript.</noscript>
+<p class="warn" id="warning" role="alert" hidden></p>
+<section class="card gate" id="gate">
+<span class="logo"><svg class="icon" aria-hidden="true"><use href="#lock"/></svg></span>
+<h2 id="gateTitle">Открываем ваучер…</h2>
+<p id="gateText" role="status">Загружаем остаток и журнал изменений.</p>
+<button id="retry" class="primary" hidden>Повторить</button>
+</section>
+<div id="content" hidden>
+<div class="grid">
+<section class="card summary" id="summary" aria-label="Использование лимита">
+  <svg class="wave" viewBox="0 0 520 300" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="shine" x1="0" x2="1" y1="0.75" y2="0.2"><stop stop-color="#a3caff" stop-opacity="0"/><stop offset=".46" stop-color="#88cbff" stop-opacity=".15"/><stop offset="1" stop-color="#cdf5ff" stop-opacity=".58"/></linearGradient></defs>
+    <g id="lines" stroke="url(#shine)" stroke-width="1.1" fill="none"></g>
+  </svg>
+  <div id="summaryTop">
+    <div class="flex">
+      <h2 id="balanceTitle">Осталось</h2>
+      <span id="limitButton">Лимит 100 $</span>
+    </div>
+    <p class="number" id="balance" aria-live="polite">100,00 $</p>
+  </div>
+  <div class="usage">
+    <div class="flex"><span>Потрачено <strong id="spent" class="number">0,00 $</strong></span><span id="percent" class="number">0 %</span></div>
+    <div class="bar" id="bar" role="progressbar" aria-label="Доля потраченного лимита" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="fill"></div></div>
+  </div>
+</section>
+<form id="expenseForm" class="card entry" autocomplete="off" novalidate>
+  <h2>Новая трата</h2>
+  <div class="fields">
+    <label class="control"><input aria-label="Сумма траты в долларах" aria-describedby="formError" type="text" inputmode="decimal" id="amount" placeholder="0,00" maxlength="18" required><span aria-hidden="true">$</span></label>
+    <input aria-label="Ваше имя" type="text" id="author" placeholder="Ваше имя" autocomplete="given-name" required maxlength="40">
+    <input aria-label="Комментарий" type="text" id="note" placeholder="Комментарий (необязательно)" maxlength="140">
+    <p class="error" id="formError" role="alert"></p>
+    <button class="primary" type="submit"><svg class="icon" aria-hidden="true"><use href="#plus"/></svg>Добавить трату</button>
+  </div>
+</form>
+</div>
+<section class="card history" aria-label="Траты и изменения">
+  <div class="historyHead" id="historyTitle" role="group" aria-label="Вид списка">
+    <button id="activeTab" aria-pressed="true">Траты <span id="count">0</span></button>
+    <button id="auditTab" aria-pressed="false">История изменений <span id="logCount">0</span></button>
+  </div>
+  <p id="historyIntro" hidden>В журнале остаются все добавления, правки и удаления.</p>
+  <div id="empty">
+    <svg viewBox="0 0 110 90" fill="none" aria-hidden="true">
+      <circle cx="55" cy="45" r="38" fill="#f1f5ff"/>
+      <path d="M27 16v10m-5-5h10m55 34v12m-6-6h12" stroke="#91aaff" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="21" cy="60" r="2.4" fill="#acbfff"/><circle cx="88" cy="26" r="3.2" fill="#d1ddff"/>
+      <g transform="rotate(10 55 45)"><path d="M37 21a4 4 0 0 1 4-4h30a4 4 0 0 1 4 4v53l-6-4-6 4-7-4-7 4-6-4-6 4Z" fill="#c5d5ff"/></g>
+      <g transform="rotate(-9 53 44)"><path d="M33 22a5 5 0 0 1 5-5h30a5 5 0 0 1 5 5v49l-7-4-6 4-7-4-7 4-6-4-7 4Z" stroke="#527bfa" fill="white" stroke-width="2.3" stroke-linejoin="round"/>
+      <path d="M42 29h22M42 37h12m7 0h3M42 45h12m7 0h3" stroke="#92adff" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M53 56h11" stroke="#527bfa" stroke-width="3" stroke-linecap="round"/></g>
+    </svg>
+    <h3 id="emptyTitle">Трат пока нет</h3>
+    <p id="emptyText">Здесь появятся суммы, даты и имена участников.</p>
+  </div>
+  <ul id="list" hidden></ul>
+</section>
+<footer><span class="syncDot" id="light"></span><span id="storageInfo" role="status"></span></footer>
+</div>
+</main>
+<dialog id="modal" aria-labelledby="dialogTitle">
+  <div class="flex"><h2 id="dialogTitle"></h2><button class="square close" id="closeDialog" title="Закрыть" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#cross"/></svg></button></div>
+  <form id="editForm" class="fields" autocomplete="off" novalidate>
+    <p id="editHint"></p>
+    <label class="control"><input type="text" inputmode="decimal" id="editAmount" placeholder="0,00" aria-describedby="editError" maxlength="18" required><span aria-hidden="true">$</span></label>
+    <input type="text" aria-label="Комментарий" id="editNote" maxlength="140" placeholder="Комментарий (необязательно)">
+    <p class="error" id="editError" role="alert"></p>
+    <div class="actions"><button type="button" class="secondary" id="remove">Удалить</button><button class="primary" type="submit">Сохранить</button></div>
+  </form>
+  <div id="confirmPanel" class="fields" hidden>
+    <p id="question"></p>
+    <div class="actions"><button class="secondary" id="cancel">Отмена</button><button class="danger" id="confirm"></button></div>
+  </div>
+<p class="error" role="alert" id="dialogError"></p>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const API="https://voucher-sync-e99.dependableechidna512.chatgpt.site/api/ledger";
+const key=location.hash.slice(1);
+const modal=$('modal');
+const MAX=99999999;
+const formatter=new Intl.NumberFormat('ru-RU',{minimumFractionDigits:2,maximumFractionDigits:2});
+const dates=new Intl.DateTimeFormat('ru-RU',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'});
+const money=n=>(n<0?'−':'')+formatter.format(Math.abs(n)/100)+' $';
+const total=s=>s.items.reduce((sum,t)=>sum+t.cents,0);
+let state={limit:10000,items:[],events:[]},audit=false,editing=null,toastTimer;
+for(let i=0;i<40;i++){
+  const t=i/39;
+  const line=document.createElementNS('http://www.w3.org/2000/svg','path');
+  line.setAttribute('d','M 45 '+(300-72*t)+' C 218 '+(296-172*t)+' 294 '+(42+245*t)+' 424 '+(21+156*t)+' S 579 '+(103-209*t)+' 621 -98');
+  $('lines').append(line);
+}
+function isAmount(n){return Number.isSafeInteger(n)&&n>0&&n<=MAX}
+function readAmount(raw){
+  const value=raw.trim().replace(/^(\d{1,3}(?:[ \u00a0\u202f]\d{3})+)(?=[.,]|$)/,v=>v.replace(/\s/g,''));
+  const m=/^(\d+)(?:[.,](\d{1,2}))?$/.exec(value.replace(/^([.,])/,'0$1'));
+  if(!m)return null;
+  const n=Number(m[1])*100+Number((m[2]||'').padEnd(2,'0'));
+  return isAmount(n)?n:null;
+}
+function notify(text){
+  clearTimeout(toastTimer);
+  $('toast').textContent=text;
+  $('toast').hidden=false;
+  toastTimer=setTimeout(()=>$('toast').hidden=true,3000);
+}
+function el(tag,cls,text){
+  const e=document.createElement(tag);e.className=cls;
+  if(text!==undefined)e.textContent=text;
+  return e;
+}
+function draw(){
+  const spent=total(state),balance=state.limit-spent,ratio=spent/state.limit*100;
+  const pct=ratio>0&&ratio<0.1?'< 0,1':ratio<100&&ratio>99.9?'> 99,9':ratio>100&&ratio<100.1?'> 100':ratio.toLocaleString('ru-RU',{maximumFractionDigits:1});
+  $('balanceTitle').textContent=balance<0?'Перерасход':'Осталось';
+  $('summary').classList.toggle('over',balance<0);
+  $('balance').textContent=money(balance);
+  $('balance').classList.toggle('medium',Math.abs(balance)>=100000);
+  $('balance').classList.toggle('long',Math.abs(balance)>=10000000);
+  $('spent').textContent=money(spent);
+  $('percent').textContent=pct+' %';
+  $('fill').style.width=Math.min(100,ratio)+'%';
+  $('bar').setAttribute('aria-valuenow',Math.min(100,ratio).toFixed(2));
+  $('bar').setAttribute('aria-valuetext',pct+' %');
+  drawHistory();
+}
+function validate(field,error){
+  const cents=readAmount($(field).value);
+  if(cents!==null)return cents;
+  $(error).textContent='Введите сумму от 0,01 до 999 999,99 $ с точностью до цента.';
+  $(field).setAttribute('aria-invalid','true');
+  $(field).focus();
+  return null;
+}
+function clearError(field,error){
+  $(error).textContent='';
+  $(field).removeAttribute('aria-invalid');
+}
+$('amount').addEventListener('input',()=>clearError('amount','formError'));
+$('editAmount').addEventListener('input',()=>clearError('editAmount','editError'));
+const randomID=()=>Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
+const deviceKey='voucher:v2:device',authorKey='voucher:v2:name';
+let device=randomID(),remember=true;
+try{
+  const saved=localStorage.getItem(deviceKey);
+  if(/^[a-f0-9]{32}$/.test(saved||''))device=saved;
+  else localStorage.setItem(deviceKey,device);
+  $('author').value=localStorage.getItem(authorKey)||'';
+}catch{remember=false}
+let loaded=false,busy=false,reading=false,epoch=0,pending=null;
+let lastSeq=-1,blocked=false;
+
+function icon(name){
+  const mark=el('span','mark');
+  mark.innerHTML='<svg class="icon" aria-hidden="true"><use href="#'+name+'"/></svg>';
+  return mark;
+}
+function authorLine(t){
+  const line=el('div','nameLine');
+  const stamp=el('time','',dates.format(t.time));
+  stamp.dateTime=new Date(t.time).toISOString();
+  line.append(el('span','person',t.author),el('span','','·'),stamp);
+  return line;
+}
+function valueLine(event,label){
+  const line=el('div','auditValue');
+  if(label)line.append(el('span','auditLabel',label));
+  line.append(el('b','number',money(event.cents)));
+  line.append(el('span','',event.note||'Без комментария'));
+  return line;
+}
+function drawHistory(){
+  const rows=audit?state.events:state.items;
+  $('activeTab').setAttribute('aria-pressed',String(!audit));
+  $('auditTab').setAttribute('aria-pressed',String(audit));
+  $('count').textContent=String(state.items.length);
+  $('logCount').textContent=String(state.events.length);
+  $('empty').hidden=rows.length>0;
+  $('list').hidden=!rows.length;
+  $('historyIntro').hidden=!audit||!rows.length;
+  $('emptyTitle').textContent=audit?'Изменений пока нет':state.events.length?'Все траты удалены':'Трат пока нет';
+  $('emptyText').textContent=audit?'Здесь будут видны добавления, правки и удаления.':state.events.length?'Все операции сохранены в истории изменений.':'Здесь появятся суммы, даты и имена участников.';
+  const list=document.createDocumentFragment();
+  const revisions=new Map(state.events.map(e=>[e.id+':'+e.rev,e]));
+  for(const t of rows){
+    const row=el('li','row');
+    const info=el('div','rowText');
+    if(!audit){
+      info.append(el('div','rowName',t.note||'Трата'),authorLine(t));
+      row.append(icon('arrow'),info,el('span','cost number','−'+money(t.cents)));
+      if(t.mine){
+        const btn=el('button','square');
+        btn.title='Изменить или удалить';
+        btn.setAttribute('aria-label',btn.title+' — '+(t.note||'Трата')+', '+money(t.cents));
+        btn.innerHTML='<svg class="icon" aria-hidden="true"><use href="#pencil"/></svg>';
+        btn.addEventListener('click',()=>startEdit(t));
+        row.append(btn);
+      }
+    }else{
+      const label={add:'Добавлена трата',edit:'Изменена трата',delete:'Удалена трата'}[t.op];
+      row.classList.add('event',t.op);
+      const first=revisions.get(t.id+':1');
+      info.append(el('div','rowName',label+' № '+first.seq),authorLine(t));
+      if(t.op==='edit'){
+        info.append(valueLine(revisions.get(t.id+':'+(t.rev-1)),'Было'),valueLine(t,'Стало'));
+      }else info.append(valueLine(t));
+      row.append(icon({add:'plus',edit:'pencil',delete:'cross'}[t.op]),info);
+    }
+    list.append(row);
+  }
+  $('list').replaceChildren(list);
+}
+$('activeTab').onclick=()=>{audit=false;drawHistory()};
+$('auditTab').onclick=()=>{audit=true;drawHistory()};
+$('shareButton').onclick=async()=>{
+  try{
+    await navigator.clipboard.writeText(location.href);
+    notify('Ссылка скопирована. По ней можно видеть и добавлять траты.');
+  }catch{notify('Скопируйте ссылку из адресной строки целиком.')}
+};
+function gate(title,text,retry=false){
+  $('gateTitle').textContent=title;
+  $('gateText').textContent=text;
+  $('gate').hidden=false;$('retry').hidden=!retry;
+  $('content').hidden=true;$('shareButton').hidden=true;
+}
+function denied(){
+  blocked=true;
+  if(modal.open)modal.close();
+  gate('Нужна полная ссылка','Откройте ссылку, которую прислал владелец ваучера. Проверьте, что скопировали адрес целиком, включая часть после знака #.');
+}
+function syncStatus(ok){
+  $('light').classList.toggle('off',!ok);
+  $('storageInfo').textContent=ok?'Общий журнал · обновление каждые 5 секунд':'Показаны последние полученные данные';
+  $('warning').hidden=ok&&remember;
+  $('warning').textContent=!ok?'Нет связи с сервером. Повторяем подключение.':remember?'':'Браузер блокирует локальное хранение. После закрытия вкладки исправить свои записи будет нельзя.';
+}
+async function request(payload){
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),14500);
+  try{
+    const response=await fetch(API,{method:'POST',body:JSON.stringify({...payload,device,key}),cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal,redirect:'error'});
+    if(!response.ok)throw Object.assign(new Error('Request rejected'),{status:response.status});
+    const data=await response.json();
+    if(!data.unchanged&&(!Array.isArray(data.items)||!Array.isArray(data.events)||data.limit!==10000))throw new Error('Unexpected response');
+    return data;
+  }finally{clearTimeout(timer)}
+}
+function accept(data){
+  if(!data.unchanged){
+    const seq=data.events[0]?.seq||0;
+    if(seq>=lastSeq){
+      state=data;lastSeq=seq;
+      draw();
+    }
+  }
+  loaded=true;$('gate').hidden=true;
+  $('shareButton').hidden=false;$('content').hidden=false;
+  syncStatus(true);
+}
+async function refresh(){
+  if(reading||busy||blocked||document.hidden)return;
+  if(!/^[\w-]{32}$/.test(key))return denied();
+  reading=true;
+  const start=epoch;
+  try{
+    const data=await request({op:'list',since:lastSeq});
+    if(start===epoch)accept(data);
+  }catch(e){
+    if(start!==epoch)return;
+    if(e.status===403)return denied();
+    if(loaded)syncStatus(false);
+    else gate('Нет связи с сервером','Проверьте интернет. Повторим подключение автоматически.',true);
+  }finally{reading=false}
+}
+function lockForm(value){
+  busy=value;
+  for(const id of ['expenseForm','editForm','confirmPanel']){
+    for(const field of $(id).querySelectorAll('input,button'))field.disabled=value;
+  }
+  $('closeDialog').disabled=value;
+}
+async function save(payload){
+  if(busy||!loaded||blocked)return false;
+  const error=modal.open?$('dialogError'):$('formError');
+  error.textContent='';
+  lockForm(true);epoch++;
+  const button=payload.op==='add'?$('expenseForm').querySelector('button'):payload.op==='edit'?$('editForm').querySelector('button[type=submit]'):$('confirm');
+  const old=button.innerHTML;
+  button.textContent='Сохраняем…';
+  try{
+    const data=await request(payload);
+    accept(data);
+    if(modal.open)modal.close();
+    return true;
+  }catch(e){
+    if(e.status===409||e.status===403){
+      if(modal.open)modal.close();
+      notify('Запись уже изменилась или недоступна. Обновляем журнал.');
+    }else if(e.status===400)error.textContent='Проверьте имя, сумму и комментарий.';
+    else{
+      error.textContent='Не удалось подтвердить сохранение. Проверьте журнал и при необходимости повторите отправку.';
+      syncStatus(false);
+    }
+    setTimeout(refresh,50);
+    return false;
+  }finally{button.innerHTML=old;lockForm(false)}
+}
+$('author').oninput=()=>{$('formError').textContent='';$('author').removeAttribute('aria-invalid')};
+$('expenseForm').addEventListener('submit',async e=>{
+  e.preventDefault();if(busy)return;
+  const cents=validate('amount','formError');
+  if(cents===null)return;
+  const author=$('author').value.trim(),note=$('note').value.trim();
+  if(!author){
+    $('formError').textContent='Укажите своё имя для истории изменений.';
+    $('author').setAttribute('aria-invalid','true');$('author').focus();return;
+  }
+  const signature=JSON.stringify([cents,author,note]);
+  if(!pending||pending.signature!==signature)pending={id:randomID(),signature};
+  audit=false;
+  if(await save({op:'add',id:pending.id,author,cents,note})){
+    pending=null;
+    try{localStorage.setItem(authorKey,author)}catch{}
+    $('author').value=author;$('note').value='';$('amount').value='';
+    clearError('amount','formError');
+    if(!matchMedia('(pointer:coarse)').matches)$('amount').focus();
+    notify('Добавлено · '+money(cents));
+  }
+});
+function show(panel,title){
+  $('dialogError').textContent='';
+  $('dialogTitle').textContent=title;
+  for(const id of ['editForm','confirmPanel'])$(id).hidden=id!==panel;
+  if(!modal.open)modal.showModal();
+}
+modal.addEventListener('cancel',e=>{if(busy)e.preventDefault()});
+$('closeDialog').onclick=()=>modal.close();
+function startEdit(t){
+  if(busy)return;
+  editing=t;
+  clearError('editAmount','editError');
+  $('editAmount').value=(t.cents/100).toFixed(2).replace('.',',');
+  $('editAmount').setAttribute('aria-label','Сумма траты в долларах');
+  $('editNote').value=t.note;
+  $('editHint').textContent=t.author+' · '+dates.format(t.time);
+  show('editForm','Изменить трату');
+  $('editAmount').focus();$('editAmount').select();
+}
+$('editForm').addEventListener('submit',async e=>{
+  e.preventDefault();if(busy)return;
+  const cents=validate('editAmount','editError');
+  if(cents===null)return;
+  const note=$('editNote').value.trim();
+  if(cents===editing.cents&&note===editing.note){modal.close();return}
+  if(await save({op:'edit',id:editing.id,rev:editing.rev,cents,note}))notify('Изменения сохранены');
+});
+$('remove').onclick=()=>{
+  $('question').textContent=money(editing.cents)+(editing.note?' · '+editing.note:'')+'. Сумма вернётся в остаток. В истории сохранятся сама трата и запись об удалении.';
+  $('confirm').textContent='Удалить';
+  show('confirmPanel','Удалить трату?');$('cancel').focus();
+};
+$('confirm').onclick=async()=>{
+  if(await save({op:'delete',id:editing.id,rev:editing.rev}))notify('Трата удалена. История сохранена.');
+};
+$('cancel').onclick=()=>show('editForm','Изменить трату');
+$('retry').onclick=refresh;
+window.addEventListener('online',refresh);
+window.addEventListener('hashchange',()=>location.reload());
+document.addEventListener('visibilitychange',refresh);
+setInterval(refresh,5000);
+refresh();
+
+</script>
+</body>
+</html>
